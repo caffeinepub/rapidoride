@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Font Face Declarations ── */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* RapidoRide — Bold Warm Dark Theme */
+    --background: 0.12 0.01 30;
+    --foreground: 0.97 0.01 90;
+    --card: 0.17 0.015 30;
+    --card-foreground: 0.95 0.01 90;
+    --popover: 0.17 0.015 30;
+    --popover-foreground: 0.95 0.01 90;
+
+    /* Primary: vibrant orange-amber */
+    --primary: 0.72 0.19 52;
+    --primary-foreground: 0.10 0.01 30;
+
+    /* Secondary: warm dark surface */
+    --secondary: 0.22 0.02 30;
+    --secondary-foreground: 0.95 0.01 90;
+
+    /* Muted */
+    --muted: 0.20 0.01 30;
+    --muted-foreground: 0.60 0.02 60;
+
+    /* Accent: hot yellow */
+    --accent: 0.82 0.18 85;
+    --accent-foreground: 0.10 0.01 30;
+
+    --destructive: 0.60 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.25 0.02 40;
+    --input: 0.22 0.02 35;
+    --ring: 0.72 0.19 52;
+
+    --chart-1: 0.72 0.19 52;
+    --chart-2: 0.65 0.18 85;
+    --chart-3: 0.55 0.15 160;
+    --chart-4: 0.60 0.20 27;
+    --chart-5: 0.70 0.17 310;
+
+    --sidebar: 0.14 0.01 30;
+    --sidebar-foreground: 0.95 0.01 90;
+    --sidebar-primary: 0.72 0.19 52;
+    --sidebar-primary-foreground: 0.10 0.01 30;
+    --sidebar-accent: 0.22 0.02 30;
+    --sidebar-accent-foreground: 0.95 0.01 90;
+    --sidebar-border: 0.25 0.02 40;
+    --sidebar-ring: 0.72 0.19 52;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cabinet Grotesk", sans-serif;
+    font-weight: 800;
+  }
+}
+
+@layer utilities {
+  .text-gradient-orange {
+    background: linear-gradient(135deg, oklch(0.82 0.20 52), oklch(0.72 0.22 35));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass-card {
+    background: oklch(0.17 0.015 30 / 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.30 0.03 52 / 0.4);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px oklch(0.72 0.19 52 / 0.3), 0 4px 16px oklch(0 0 0 / 0.4);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 16px oklch(0.82 0.18 85 / 0.4);
+  }
+
+  .bottom-nav-height {
+    height: 4rem;
+  }
+
+  .pb-nav {
+    padding-bottom: 4.5rem;
+  }
+}
